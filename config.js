@@ -6,6 +6,8 @@
 window.AMIGO_CONFIG = {
   apiUrl: 'https://script.google.com/macros/s/AKfycbzoxepv4xSWDHchw_3RQfaAbdMT-JdwaBAl3acVQyCeR8xCa6rjnceJ8HwdSHWuq34QRQ/exec',
   publicUrl: 'https://jamv87.github.io/amigo-invisible/',
+  // palette: colores de la web: 'abeto', 'ciruela', 'azul' o 'rosa'.
+  palette: 'azul',
   defaultPeople: [
     { name: 'Victor', home: 'Vitores Rodriguez' },
     { name: 'Marjorie', home: 'Vitores Rodriguez' },

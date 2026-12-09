@@ -12,31 +12,31 @@
 <style>
 /* VOICE warm family occasion, calm and minimal
    IDEA a draw drum of coloured balls and a sealed envelope that breaks open once
-   PICTURE the envelope with its wax seal; each person is a coloured ball with an initial
-   COLOUR snow white, fir #0E4D3A, seal red #D7263D, bauble gold #E8B931, ink #10201A
+   PICTURE night-green stage with the envelope and wax seal; the organiser sees the drum of balls light up
+   COLOUR snow white, fir #0E4D3A (night #0A3528), seal red #D7263D, bauble gold #E8B931, ink #10201A
    TYPE Unbounded + Figtree
-   LAYOUT one calm column, 640px max, phone first */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07211a);--ink:light-dark(#10201a,#eef5f1);--soft:light-dark(#4a5a53,#a9bfb5);--fir:#0E4D3A;--fir2:light-dark(#e7f1ec,#103a2e);--red:light-dark(#D7263D,#ff5a6c);--gold:#E8B931;--line:light-dark(#d5e2dc,#24503f);--field:light-dark(#fff,#0b2b21)}
+   LAYOUT one calm column, 640px of content, header and content share one left edge */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07211a);--ink:light-dark(#10201a,#eef5f1);--soft:light-dark(#4a5a53,#a9bfb5);--fir:#0E4D3A;--night:#0A3528;--fir2:light-dark(#e7f1ec,#103a2e);--red:light-dark(#D7263D,#ff5a6c);--gold:#E8B931;--line:light-dark(#d5e2dc,#24503f);--field:light-dark(#fff,#0b2b21)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16.5px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:40px}
-.top{background:var(--fir);color:#fff;padding:14px max(5vw,16px)}
-.top .in{max-width:640px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.col{max-width:672px;margin:0 auto;padding-inline:16px}
+.top{background:var(--fir);color:#fff;padding-block:14px}
+.top .col{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{font:700 17px Unbounded,sans-serif;letter-spacing:-.02em;color:#fff;text-decoration:none}
 .top small{color:#cfe2d9;font-size:14px}
-main{max-width:640px;margin:0 auto;padding:0 max(5vw,16px)}
 h1,h2,h3{font-family:Unbounded,Figtree,sans-serif;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
 h1{font-size:clamp(28px,6vw,38px);margin:28px 0 8px}
-h2{font-size:21px;margin:30px 0 10px}
+h2{font-size:21px;margin:34px 0 10px}
 h3{font-size:16px;font-weight:500}
 p{margin:0 0 12px}
 .soft{color:var(--soft)}
 .small{font-size:14px}
 label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
-input[type=text],input[type=date],input[type=url],textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;min-height:46px}
+input[type=text],input[type=date],input[type=url],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;min-height:46px}
 textarea{min-height:84px;resize:vertical}
-input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 button,.btn{font:700 15.5px Figtree,sans-serif;border:0;border-radius:14px;padding:12px 18px;min-height:46px;cursor:pointer;background:var(--fir2);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 button:hover,.btn:hover{filter:brightness(.96)}
@@ -44,63 +44,80 @@ button:disabled{opacity:.55;cursor:wait}
 .primary{background:var(--red);color:#fff;width:100%;font-size:17px;min-height:54px}
 .wa{background:#1f8a4c;color:#fff}
 .ghost{background:transparent;border:1.5px solid var(--line)}
+.link{background:transparent;color:var(--soft);padding:8px 6px;min-height:44px;font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
 .x{background:transparent;color:var(--soft);min-width:46px;padding:0;font-size:20px}
 .ball{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 15px Unbounded,sans-serif;color:#10201a;background:radial-gradient(circle at 35% 30%,#fff 0 10%,var(--c) 55%,color-mix(in srgb,var(--c),#000 28%) 100%)}
 .ball.big{width:86px;height:86px;font-size:30px}
-.people{display:grid;gap:8px}
-.person{display:grid;grid-template-columns:40px minmax(0,1.3fr) minmax(0,1fr) 46px;gap:8px;align-items:center}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+/* hogares */
+.home{border-top:2px solid var(--fir);padding-top:12px;margin-top:18px}
+input.home-name{font-weight:700;font-family:Unbounded,Figtree,sans-serif;letter-spacing:-.01em;border-color:transparent!important;background:transparent!important;padding-inline:0!important;font-size:17px!important}
+input.home-name:focus-visible{border-color:var(--line)!important;padding-inline:13px!important}
+.member{display:grid;grid-template-columns:40px minmax(0,1fr) 46px;gap:10px;align-items:center;margin-top:8px}
+.homes-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+/* bombo para exclusiones */
+.drum{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;margin-top:12px}
+.pick{display:flex;flex-direction:column;align-items:center;gap:4px;background:transparent;padding:8px 4px;border-radius:16px;font-weight:600;font-size:13.5px;min-height:0}
+.pick span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick[aria-pressed=true]{background:var(--fir2);box-shadow:inset 0 0 0 2px var(--fir)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--fir2);border-radius:999px;padding:4px 4px 4px 14px;font-size:15px}
 .chip button{min-height:34px;min-width:34px;padding:0;background:transparent;font-size:18px;color:var(--soft)}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:8px;align-items:center}
 .check{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px;margin:12px 0;cursor:pointer}
 .check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--fir);flex:none}
 .msg{border-radius:12px;padding:12px 14px;margin:14px 0;font-size:15.5px}
 .msg.err{background:color-mix(in srgb,var(--red) 14%,var(--bg));border:1.5px solid var(--red)}
 .msg.ok{background:var(--fir2)}
-.list{display:grid;gap:10px;margin-top:12px}
-.item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:12px}
-.item .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.item .acts .btn,.item .acts button{min-height:42px;padding:8px 12px;font-size:14.5px}
-.status{font-size:14px;color:var(--soft)}
-.status b{color:var(--ink)}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line);margin-right:6px}
-.dot.on{background:#2fae6a}
-.stage{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 0 6px}
-.env{position:relative;width:min(340px,100%);aspect-ratio:1.45;margin:18px 0 8px;perspective:900px}
-.env .back{position:absolute;inset:0;background:#0E4D3A;border-radius:14px}
-.env .card{position:absolute;left:7%;right:7%;top:8%;bottom:8%;background:#fff;color:#10201a;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;transition:transform .7s cubic-bezier(.2,.8,.2,1) .35s}
-.env .front{position:absolute;inset:0;border-radius:14px;background:linear-gradient(to top right,#0b4433 50%,transparent 50%) left/50.2% 100% no-repeat,linear-gradient(to top left,#0b4433 50%,transparent 50%) right/50.2% 100% no-repeat;pointer-events:none}
-.env .flap{position:absolute;inset:0 0 auto 0;height:62%;background:#12604a;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .5s ease;border-radius:14px 14px 0 0}
-.seal{position:absolute;left:50%;top:62%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:0;padding:0;background:radial-gradient(circle at 35% 30%,#ff8a96,#D7263D 60%,#9e1528);color:#fff;font:700 13px Unbounded,sans-serif;box-shadow:0 6px 14px -6px rgba(0,0,0,.6);transition:transform .35s ease,opacity .35s ease;animation:pulse 2.4s ease-in-out infinite}
+/* noche: escenario del sobre y del bombo */
+.night{background:radial-gradient(circle at 0 58%,rgba(232,185,49,.20) 0 34px,transparent 35px),radial-gradient(circle at 100% 12%,rgba(255,255,255,.09) 0 46px,transparent 47px),radial-gradient(circle at 100% 100%,rgba(215,38,61,.22) 0 40px,transparent 41px),linear-gradient(var(--fir),var(--night));color:#eef5f1;padding-bottom:34px}
+.night h1{color:#fff}
+.night.full{min-height:calc(100svh - 52px)}
+.night .soft{color:#b9d3c7}
+.stage{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:6px}
+.env{position:relative;width:min(340px,100%);aspect-ratio:1.45;margin:22px 0 10px;perspective:900px;transition:margin-top .5s ease}
+.env .back{position:absolute;inset:0;background:#dfeae4;border-radius:14px;box-shadow:0 24px 40px -24px #000}
+.env .card{position:absolute;left:7%;right:7%;top:8%;bottom:8%;background:#fff;color:#10201a;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1) .35s,opacity .2s .35s}
+.env .front{position:absolute;inset:0;border-radius:14px;background:linear-gradient(to top right,#eef5f1 50%,transparent 50%) left/50.2% 100% no-repeat,linear-gradient(to top left,#e7f0eb 50%,transparent 50%) right/50.2% 100% no-repeat;pointer-events:none}
+.env .flap{position:absolute;inset:0 0 auto 0;height:62%;background:#cddfd5;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .5s ease;border-radius:14px 14px 0 0}
+.seal{position:absolute;left:50%;top:62%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;border:0;padding:0;background:radial-gradient(circle at 35% 30%,#ff8a96,#D7263D 58%,#9e1528);box-shadow:0 6px 14px -6px rgba(0,0,0,.6),inset 0 0 0 5px rgba(0,0,0,.08);transition:transform .35s ease,opacity .35s ease;animation:pulse 2.4s ease-in-out infinite;z-index:3}
+.seal svg{width:34px;height:34px;display:block;margin:auto;fill:#a91a2e;filter:drop-shadow(0 1px 0 rgba(255,255,255,.35))}
 @keyframes pulse{50%{transform:scale(1.07)}}
-.env .card{transform:translateY(0);opacity:0}
-.env{transition:margin-top .5s ease}
 .env.open{margin-top:calc(min(340px,100vw - 32px)*.47)}
 .env.open .flap{transform:rotateX(180deg);z-index:0}
 .env.open .seal{transform:scale(1.6);opacity:0;animation:none;pointer-events:none}
 .env.open .card{transform:translateY(-46%);opacity:1;z-index:1}
 .env.open .front{z-index:2}
+.hint{font-weight:600;color:#fff;margin:4px 0 0}
 .who{font:700 clamp(22px,6vw,28px)/1.1 Unbounded,sans-serif;letter-spacing:-.02em}
-.reveal-after{margin-top:56px;width:100%;text-align:left}
-@media(prefers-reduced-motion:reduce){.seal{animation:none}.env *{transition:none!important}}
-.wish{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.when{margin:12px 0 0;max-width:36ch}
+@media(prefers-reduced-motion:reduce){.seal{animation:none}.env,.env *{transition:none!important}}
+/* panel */
+.drum-lit{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.drum-lit .ball{width:46px;height:46px;font-size:16px;transition:filter .3s,opacity .3s}
+.drum-lit .off{filter:grayscale(1) brightness(.75);opacity:.45}
+.tally{font:700 clamp(22px,5vw,28px)/1.1 Unbounded,sans-serif;letter-spacing:-.02em;color:#fff;margin:12px 0 2px}
+.list{margin-top:8px}
+.item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item .acts{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.item .wa{min-height:44px;padding:8px 16px}
+.status{font-size:14px;color:var(--soft)}
+.status b{color:var(--ink)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line);margin-right:6px}
+.dot.on{background:#2fae6a}
+.wish{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;min-height:46px}
 .wish a{color:var(--ink);overflow-wrap:anywhere}
 .empty{border:1.5px dashed var(--line);border-radius:14px;padding:16px;color:var(--soft)}
-.meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0}
-.meta span{background:var(--fir2);border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
-.key{background:var(--fir2);border-radius:14px;padding:14px;margin:14px 0}
+.key{background:var(--fir2);border-radius:14px;padding:14px;margin:26px 0 14px}
 .key code{display:block;overflow-wrap:anywhere;font-size:13.5px;margin:6px 0 10px}
 .demo{background:var(--gold);color:#10201a;text-align:center;font-size:14px;padding:6px 16px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#10201a;color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
-@media(max-width:520px){.people{gap:14px}.person{grid-template-columns:40px minmax(0,1fr) 46px;row-gap:6px}.person .ball{grid-row:1/3;align-self:center}.person .nm{grid-column:2;grid-row:1}.person .hh{grid-column:2;grid-row:2}.person .del{grid-column:3;grid-row:1/3}.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pair .y,.pair .add{grid-column:span 2}.pair .y{display:none}.item{grid-template-columns:40px minmax(0,1fr)}.item .acts{grid-column:1/-1;justify-content:stretch}.item .acts>*{flex:1}.row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}.item{grid-template-columns:40px minmax(0,1fr)}.item .acts{grid-column:2;justify-content:flex-start}}
 </style>
 </head>
 <body>
 <div id="demo" class="demo" hidden>Modo de prueba: los datos se guardan solo en este navegador</div>
-<header class="top"><div class="in"><a class="brand" href="#" id="home">Amigo invisible</a><small id="count"></small></div></header>
-<main id="app"><p class="soft" style="margin-top:30px">Cargando…</p></main>
+<header class="top"><div class="col"><a class="brand" href="#" id="home">Amigo invisible</a><small id="count"></small></div></header>
+<main id="app"><div class="col"><p class="soft" style="margin-top:30px">Cargando…</p></div></main>
 <div class="toast" id="toast" role="status"></div>
 <script src="config.js"></script>
 <script>
@@ -186,60 +203,69 @@ function nav(h){cur=h;try{if(location.hash.slice(1)!==h)location.hash=h}catch(e)
 const hashParams=()=>Object.fromEntries(cur.split('&').filter(Boolean).map(x=>{const i=x.indexOf('=');return i<0?[x,'']:[x.slice(0,i),decodeURIComponent(x.slice(i+1))]}));
 
 /* ---------- vista: organizador ---------- */
-let draft;
+let draft,picked=null;
 function newDraft(){
   const y=new Date().getFullYear();
   return{title:`Amigo invisible de Navidad ${y}`,date:`${y}-12-24`,budget:'',message:'',byHome:false,chain:true,pairs:[],
-    people:(DEFAULT.length?DEFAULT:[{name:'',home:''},{name:'',home:''},{name:'',home:''}]).map((p,i)=>({pid:'p'+i,name:p.name,home:p.home||'',color:COLORS[i%COLORS.length]}))};
+    people:(DEFAULT.length?DEFAULT:[{name:'',home:'Hogar 1'},{name:'',home:'Hogar 1'},{name:'',home:'Hogar 2'}]).map((p,i)=>({pid:'p'+i,name:p.name,home:p.home||'',color:COLORS[i%COLORS.length]}))};
 }
 function saveDraft(){store.set('amigo-draft',draft)}
+const nextPid=()=>'p'+(draft.people.reduce((m,p)=>Math.max(m,+p.pid.slice(1)),-1)+1);
+function homesOf(){const g=new Map();draft.people.forEach(p=>{const h=p.home.trim()||'Sin hogar';if(!g.has(h))g.set(h,[]);g.get(h).push(p)});return[...g.entries()]}
 function viewCreate(err){
   draft=draft||store.get('amigo-draft',null)||newDraft();
   const mine=store.get('amigo-mine',[]);
-  const named=draft.people.filter(p=>p.name.trim());
-  const homes=[...new Set(draft.people.map(p=>p.home.trim()).filter(Boolean))];
-  const opt=draft.people.filter(p=>p.name.trim()).map(p=>`<option value="${p.pid}">${esc(p.name)}</option>`).join('');
-  $('#count').textContent=named.length?`${named.length} participantes`:'';
-  app.innerHTML=`<div id="form">
+  app.innerHTML=`<div class="col" id="form">
   <h1>Nuevo sorteo</h1>
-  <p class="soft">Apunta a la familia, marca quién no puede tocarse y haz el sorteo. Después mandas a cada uno su enlace por WhatsApp.</p>
+  <p class="soft">Apunta a la familia por hogares, marca quién no puede tocarse y haz el sorteo. Después mandas a cada uno su enlace por WhatsApp.</p>
   ${mine.length?`<div class="msg ok">Ya tienes ${mine.length===1?'un sorteo':mine.length+' sorteos'}: ${mine.map(m=>`<a href="${esc(adminLink(m.id,m.k))}">${esc(m.title)}</a>`).join(', ')}.</div>`:''}
   <h2>El intercambio</h2>
   <label for="f-title">Nombre del sorteo</label><input id="f-title" type="text" value="${esc(draft.title)}" maxlength="80">
   <div class="row"><div><label for="f-date">Día del intercambio</label><input id="f-date" type="date" value="${esc(draft.date)}"></div>
   <div><label for="f-budget">Presupuesto</label><input id="f-budget" type="text" value="${esc(draft.budget)}" placeholder="Libre" maxlength="40"></div></div>
   <label for="f-msg">Mensaje para todos (opcional)</label><textarea id="f-msg" maxlength="400" placeholder="Por ejemplo: los regalos se abren después de cenar">${esc(draft.message)}</textarea>
-  <h2>Participantes</h2>
-  <p class="soft small">El hogar sirve para agrupar a quienes viven juntos.</p>
-  <datalist id="homes">${homes.map(h=>`<option value="${esc(h)}">`).join('')}</datalist>
-  <div class="people">${draft.people.map(p=>`<div class="person" data-pid="${p.pid}">${ball({name:p.name||'?',color:p.color})}
-    <input type="text" class="nm" id="n-${p.pid}" value="${esc(p.name)}" placeholder="Nombre" aria-label="Nombre" maxlength="40">
-    <input type="text" class="hh" id="h-${p.pid}" value="${esc(p.home)}" placeholder="Hogar" aria-label="Hogar de ${esc(p.name)}" list="homes" maxlength="40">
-    <button class="x del" type="button" aria-label="Quitar a ${esc(p.name||'esta persona')}">×</button></div>`).join('')}</div>
-  <p style="margin-top:10px"><button type="button" id="add" class="ghost">Añadir persona</button></p>
+  <h2>Participantes por hogar</h2>
+  <p class="soft small">Un hogar es quien vive bajo el mismo techo. Toca el nombre del hogar para cambiarlo.</p>
+  ${homesOf().map(([h,ms],hi)=>`<div class="home" data-home="${esc(h)}">
+    <input type="text" class="home-name" value="${esc(h)}" aria-label="Nombre del hogar" maxlength="40" data-old="${esc(h)}">
+    ${ms.map(p=>`<div class="member" data-pid="${p.pid}">${ball({name:p.name||'?',color:p.color})}
+      <input type="text" class="nm" id="n-${p.pid}" value="${esc(p.name)}" placeholder="Nombre" aria-label="Nombre" maxlength="40">
+      <button class="x del" type="button" aria-label="Quitar a ${esc(p.name||'esta persona')}">×</button></div>`).join('')}
+    <p style="margin:8px 0 0 50px"><button type="button" class="link addm" data-h="${hi}">Añadir a este hogar</button></p></div>`).join('')}
+  <div class="homes-actions"><button type="button" id="addhome" class="ghost">Añadir otro hogar</button></div>
   <h2>Quién no puede tocarse</h2>
   <label class="check"><input type="checkbox" id="f-home" ${draft.byHome?'checked':''}><span>Nadie regala a alguien de su mismo hogar</span></label>
-  <p class="soft small" style="margin:0">Y además estas parejas, en los dos sentidos:</p>
-  <div class="pair" style="margin-top:8px"><select id="pa" aria-label="Primera persona">${opt}</select><span class="y soft">y</span><select id="pb" aria-label="Segunda persona">${opt}</select><button type="button" id="addpair" class="add ghost">Añadir</button></div>
-  <div class="chips">${draft.pairs.map(([a,b],i)=>{const A=draft.people.find(p=>p.pid===a),B=draft.people.find(p=>p.pid===b);return A&&B?`<span class="chip">${esc(A.name)} y ${esc(B.name)}<button type="button" data-i="${i}" class="unpair" aria-label="Quitar">×</button></span>`:''}).join('')||'<span class="soft small">Ninguna todavía</span>'}</div>
+  <p class="soft small" style="margin:6px 0 0">Para excluir una pareja concreta, toca a las dos personas. Se excluyen en los dos sentidos.</p>
+  <div id="pick"></div>
   <label class="check"><input type="checkbox" id="f-chain" ${draft.chain?'checked':''}><span>Una sola cadena que pase por todos, sin parejas que se regalen mutuamente</span></label>
   ${err?`<div class="msg err" role="alert">${esc(err)}</div>`:''}
   <p style="margin-top:22px"><button type="button" id="go" class="primary">Hacer el sorteo</button></p>
   <p class="soft small">Nadie, ni tú, verá quién regala a quién: cada resultado va cifrado con la clave de su enlace.</p></div>`;
+  const named=()=>draft.people.filter(p=>p.name.trim());
+  const count=()=>{const n=named().length;$('#count').textContent=n?`${n} participantes`:''};
+  const renderPick=()=>{
+    const ps=named();
+    $('#pick').innerHTML=`<div class="drum">${ps.map(p=>`<button type="button" class="pick" data-pid="${p.pid}" aria-pressed="${picked===p.pid}">${ball(p)}<span>${esc(p.name)}</span></button>`).join('')}</div>
+    <div class="chips">${draft.pairs.map(([a,b],i)=>{const A=draft.people.find(p=>p.pid===a),B=draft.people.find(p=>p.pid===b);return A&&B?`<span class="chip">${esc(A.name)} y ${esc(B.name)}<button type="button" data-i="${i}" class="unpair" aria-label="Quitar la exclusión de ${esc(A.name)} y ${esc(B.name)}">×</button></span>`:''}).join('')||'<span class="soft small">Ninguna pareja excluida todavía</span>'}</div>`;
+    $('#pick').querySelectorAll('.pick').forEach(b=>b.onclick=()=>{const id=b.dataset.pid;
+      if(!picked||picked===id){picked=picked===id?null:id}
+      else{const a=picked;picked=null;const i=draft.pairs.findIndex(x=>x.includes(a)&&x.includes(id));if(i>=0){draft.pairs.splice(i,1);toast('Exclusión quitada')}else{draft.pairs.push([a,id]);toast('No se tocarán entre ellos')}saveDraft()}
+      renderPick();$(`#pick .pick[data-pid="${id}"]`)?.focus()});
+    $('#pick').querySelectorAll('.unpair').forEach(b=>b.onclick=()=>{draft.pairs.splice(+b.dataset.i,1);saveDraft();renderPick()});
+  };
   const sync=()=>{draft.title=$('#f-title').value;draft.date=$('#f-date').value;draft.budget=$('#f-budget').value;draft.message=$('#f-msg').value;draft.byHome=$('#f-home').checked;draft.chain=$('#f-chain').checked;
-    app.querySelectorAll('.person').forEach(r=>{const p=draft.people.find(x=>x.pid===r.dataset.pid);p.name=r.querySelector('.nm').value;p.home=r.querySelector('.hh').value});saveDraft()};
+    app.querySelectorAll('.member').forEach(r=>{const p=draft.people.find(x=>x.pid===r.dataset.pid);if(p)p.name=r.querySelector('.nm').value});
+    app.querySelectorAll('.home').forEach(h=>{const inp=h.querySelector('.home-name'),v=inp.value.trim()||'Sin hogar';h.querySelectorAll('.member').forEach(r=>{const p=draft.people.find(x=>x.pid===r.dataset.pid);if(p)p.home=v})});
+    saveDraft()};
   const form=$('#form');
   form.addEventListener('input',sync);form.addEventListener('change',sync);
-  const refresh=()=>{const o=draft.people.filter(p=>p.name.trim()).map(p=>`<option value="${p.pid}">${esc(p.name)}</option>`).join('');
-    ['#pa','#pb'].forEach(s=>{const el=$(s),v=el.value;el.innerHTML=o;if(v)el.value=v});
-    app.querySelectorAll('.person').forEach(r=>{const p=draft.people.find(x=>x.pid===r.dataset.pid);r.querySelector('.ball').textContent=(p.name.trim()[0]||'?').toUpperCase()});
-    const n=draft.people.filter(p=>p.name.trim()).length;$('#count').textContent=n?`${n} participantes`:''};
-  app.querySelectorAll('.nm').forEach(i=>i.addEventListener('input',refresh));
-  app.querySelectorAll('.del').forEach(b=>b.onclick=()=>{sync();const pid=b.closest('.person').dataset.pid;draft.people=draft.people.filter(p=>p.pid!==pid);draft.pairs=draft.pairs.filter(x=>!x.includes(pid));saveDraft();viewCreate()});
-  $('#add').onclick=()=>{sync();const n=draft.people.reduce((m,p)=>Math.max(m,+p.pid.slice(1)),-1)+1;draft.people.push({pid:'p'+n,name:'',home:'',color:COLORS[n%COLORS.length]});saveDraft();viewCreate();document.getElementById('n-p'+n)?.focus()};
-  $('#addpair').onclick=()=>{sync();const a=$('#pa').value,b=$('#pb').value;if(!a||a===b||draft.pairs.some(x=>x.includes(a)&&x.includes(b)))return;draft.pairs.push([a,b]);saveDraft();viewCreate()};
-  app.querySelectorAll('.unpair').forEach(b=>b.onclick=()=>{sync();draft.pairs.splice(+b.dataset.i,1);saveDraft();viewCreate()});
+  app.querySelectorAll('.nm').forEach(i=>i.addEventListener('input',()=>{const p=draft.people.find(x=>x.pid===i.closest('.member').dataset.pid);i.closest('.member').querySelector('.ball').textContent=(i.value.trim()[0]||'?').toUpperCase();if(p)p.name=i.value;renderPick();count()}));
+  app.querySelectorAll('.del').forEach(b=>b.onclick=()=>{sync();const pid=b.closest('.member').dataset.pid;draft.people=draft.people.filter(p=>p.pid!==pid);draft.pairs=draft.pairs.filter(x=>!x.includes(pid));saveDraft();viewCreate()});
+  const addPerson=home=>{sync();const pid=nextPid(),n=+pid.slice(1);draft.people.push({pid,name:'',home,color:COLORS[n%COLORS.length]});saveDraft();viewCreate();document.getElementById('n-'+pid)?.focus()};
+  app.querySelectorAll('.addm').forEach(b=>b.onclick=()=>{sync();addPerson(homesOf()[+b.dataset.h][0])});
+  $('#addhome').onclick=()=>{sync();const hs=homesOf().map(x=>x[0]);let i=hs.length+1;while(hs.includes('Hogar '+i))i++;addPerson('Hogar '+i)};
   $('#go').onclick=()=>{sync();doDraw()};
+  renderPick();count();
 }
 async function doDraw(){
   const people=draft.people.filter(p=>p.name.trim()).map(p=>({...p,name:p.name.trim(),home:p.home.trim()}));
@@ -248,15 +274,15 @@ async function doDraw(){
   if(new Set(names).size!==names.length)return viewCreate('Hay dos personas con el mismo nombre. Añade una inicial para distinguirlas.');
   if(!draft.title.trim())return viewCreate('Ponle un nombre al sorteo.');
   const ban=makeBan(people,draft.pairs,draft.byHome);
-  let m=draw(people,ban,draft.chain);
+  const m=draw(people,ban,draft.chain);
   if(!m)return viewCreate(draft.chain?'Con estas reglas no sale una cadena única. Prueba a desmarcar "una sola cadena" o quita alguna exclusión.':'Con estas reglas el sorteo no tiene solución: hay demasiadas exclusiones. Quita alguna y vuelve a intentarlo.');
   const btn=$('#go');btn.disabled=true;btn.textContent='Sorteando…';
   try{
     const id=b64u(rand(9));
     const adminTok=b64u(rand(18));
-    const toks={},out=[],links={};
+    const out=[],links={};
     for(const p of people){
-      const t=b64u(rand(18));toks[p.pid]=t;
+      const t=b64u(rand(18));
       const r=people.find(x=>x.pid===m[p.pid]);
       const s=await seal(t,{pid:r.pid,name:r.name});
       out.push({pid:p.pid,name:p.name,color:p.color,lookup:await lookupOf(t),c:s.c,iv:s.iv});
@@ -269,52 +295,61 @@ async function doDraw(){
     nav(`admin=${id}&k=${adminTok}`);
   }catch(e){viewCreate('No se pudo guardar el sorteo: '+e.message)}
 }
+const whenLine=d=>[d.date?`El intercambio es el ${esc(fmtDay(d.date))}.`:'',d.budget?`Presupuesto: ${esc(d.budget)}.`:'Presupuesto libre.'].filter(Boolean).join(' ');
 
 /* ---------- vista: panel del organizador ---------- */
 async function viewAdmin(id,k){
-  app.innerHTML='<p class="soft" style="margin-top:30px">Abriendo el panel…</p>';
+  app.innerHTML='<div class="col"><p class="soft" style="margin-top:30px">Abriendo el panel…</p></div>';
   let st,links;
   try{st=await api('status',{draw:id,adminHash:await adminHashOf(k)});links=await unseal(k,st.links.c,st.links.iv)}
-  catch(e){app.innerHTML=`<h1>No se puede abrir</h1><div class="msg err">${esc(e.message)}</div><p><a class="btn" href="#">Crear un sorteo</a></p>`;return}
+  catch(e){app.innerHTML=`<div class="col"><h1>No se puede abrir</h1><div class="msg err">${esc(e.message)}</div><p><a class="btn" href="#">Crear un sorteo</a></p></div>`;return}
   const d=st.draw,opened=st.people.filter(p=>p.openedAt).length,bought=st.people.filter(p=>p.bought).length;
   $('#count').textContent=countdown(d.date);
   app.innerHTML=`
-  <h1>${esc(d.title)}</h1>
-  <div class="meta" style="justify-content:flex-start">${d.date?`<span>${esc(fmtDay(d.date))}</span>`:''}<span>${esc(d.budget||'Presupuesto libre')}</span><span>${opened} de ${st.people.length} sobres abiertos</span><span>${bought} regalos comprados</span></div>
+  <section class="night"><div class="col">
+    <h1 style="margin-top:0;padding-top:26px">${esc(d.title)}</h1>
+    <p class="soft">${whenLine(d)}</p>
+    <div class="drum-lit" aria-hidden="true">${st.people.map(p=>`<span class="ball${p.openedAt?'':' off'}" style="--c:${esc(p.color)}" title="${esc(p.name)}">${ini(p.name)}</span>`).join('')}</div>
+    <p class="tally">${opened} de ${st.people.length} sobres abiertos</p>
+    <p class="soft" style="margin:0">${bought===0?'Nadie ha marcado aún su regalo como comprado.':bought===1?'1 regalo comprado.':`${bought} regalos comprados.`}</p>
+  </div></section>
+  <div class="col">
   <h2>Manda a cada uno su enlace</h2>
-  <p class="soft">Pulsa WhatsApp y elige a la persona. Cada enlace abre solo su sobre: si alguien abre uno ajeno, el dueño verá la hora de la primera apertura.</p>
-  <div class="list">${st.people.map(p=>{const l=personLink(d.id,links[p.pid]);return`<div class="item">${ball(p)}<div><h3>${esc(p.name)}</h3><div class="status"><span class="dot${p.openedAt?' on':''}"></span>${p.openedAt?`Abierto el <b>${esc(fmtStamp(p.openedAt))}</b>`:'Sin abrir'}${p.wishes?` · ${p.wishes} deseos`:''}${p.bought?' · regalo comprado':''}</div></div>
-    <div class="acts"><a class="btn wa" href="${esc(waHref(waText(p.name,d.title,l)))}" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="cp" data-l="${esc(l)}">Copiar</button>${API?'':`<a class="btn ghost" href="${esc('#s='+d.id+'&k='+links[p.pid])}">Probar</a>`}</div></div>`}).join('')}</div>
+  <p class="soft">Pulsa WhatsApp y elige su chat. Cada enlace abre solo su sobre; si alguien abre uno ajeno, el dueño verá la hora de la primera apertura.</p>
+  <div class="list">${st.people.map(p=>{const l=personLink(d.id,links[p.pid]);return`<div class="item">${ball(p)}<div><h3>${esc(p.name)}</h3><div class="status"><span class="dot${p.openedAt?' on':''}"></span>${p.openedAt?`Abierto el <b>${esc(fmtStamp(p.openedAt))}</b>`:'Sin abrir'}${p.wishes?`, ${p.wishes} ${p.wishes===1?'deseo':'deseos'}`:''}${p.bought?', regalo comprado':''}</div></div>
+    <div class="acts"><a class="btn wa" href="${esc(waHref(waText(p.name,d.title,l)))}" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="link cp" data-l="${esc(l)}">Copiar enlace</button>${API?'':`<a class="btn link" href="${esc('#s='+d.id+'&k='+links[p.pid])}">Probar</a>`}</div></div>`}).join('')}</div>
   <div class="key"><b>Tu enlace de organizador</b><p class="soft small" style="margin:4px 0 0">Guárdalo: es la única forma de volver a este panel desde otro móvil. No lo compartas.</p><code>${esc(adminLink(d.id,k))}</code><button type="button" class="cp" data-l="${esc(adminLink(d.id,k))}">Copiar enlace de organizador</button></div>
-  <p><button type="button" id="refresh" class="ghost">Actualizar estado</button> <a class="btn ghost" href="#nuevo">Nuevo sorteo</a></p>`;
+  <p><button type="button" id="refresh" class="ghost">Actualizar estado</button> <a class="btn ghost" href="#nuevo">Nuevo sorteo</a></p></div>`;
   app.querySelectorAll('.cp').forEach(b=>b.onclick=()=>copy(b.dataset.l));
   $('#refresh').onclick=()=>viewAdmin(id,k);
 }
 
 /* ---------- vista: sobre del participante ---------- */
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L12 16.6l-5.8 3.5 1.6-6.5L2.7 9.2l6.7-.5z"/></svg>';
 async function viewEnvelope(id,t){
-  app.innerHTML='<p class="soft" style="margin-top:30px">Buscando tu sobre…</p>';
+  app.innerHTML='<section class="night"><div class="col"><p class="soft" style="margin:0;padding-top:30px">Buscando tu sobre…</p></div></section>';
   let r,to;
   try{r=await api('open',{draw:id,lookup:await lookupOf(t)});to=await unseal(t,r.c,r.iv)}
-  catch(e){app.innerHTML=`<h1>No encontramos tu sobre</h1><div class="msg err">${esc(e.message||'El enlace no es válido.')} Pide a quien organiza que te lo reenvíe.</div>`;return}
+  catch(e){app.innerHTML=`<div class="col"><h1>No encontramos tu sobre</h1><div class="msg err">${esc(e.message||'El enlace no es válido.')} Pide a quien organiza que te lo reenvíe.</div></div>`;return}
   const d=r.draw,me=r.me,rec=r.people.find(p=>p.pid===to.pid)||{name:to.name,color:'#E8B931'};
   $('#count').textContent=countdown(d.date);
   const seen=store.get('amigo-seen-'+id,false);
+  const earlier=Date.now()-new Date(r.firstOpenedAt).getTime()>5*60*1000;
   app.innerHTML=`
-  <div class="stage">
-    <h1 style="margin-top:24px">Hola ${esc(me.name)}</h1>
-    <p class="soft">${esc(d.title)}</p>
+  <section class="night${seen?'':' full'}" id="nightst"><div class="col stage">
+    <h1 style="margin-top:0;padding-top:24px">Hola ${esc(me.name)}</h1>
+    <p class="soft" style="margin:0">${esc(d.title)}</p>
     <div class="env${seen?' open':''}" id="env">
       <div class="back"></div>
-      <div class="card" aria-live="polite"><span class="soft small">Te ha tocado regalar a</span>${ball(rec,true)}<span class="who" id="who" tabindex="-1">${esc(rec.name)}</span></div>
+      <div class="card" aria-live="polite"><span class="soft small" style="color:#4a5a53">Te ha tocado regalar a</span>${ball(rec,true)}<span class="who" id="who" tabindex="-1">${esc(rec.name)}</span></div>
       <div class="flap"></div><div class="front"></div>
-      <button type="button" class="seal" id="seal" aria-label="Abrir mi sobre">Abrir</button>
+      <button type="button" class="seal" id="seal" aria-label="Romper el sello y abrir mi sobre">${STAR}</button>
     </div>
-    <div class="meta">${d.date?`<span>${esc(fmtDay(d.date))}</span>`:''}<span>${esc(d.budget||'Presupuesto libre')}</span></div>
-    ${d.message?`<p style="margin-top:8px">${esc(d.message)}</p>`:''}
-    <p class="soft small">Primera apertura de este enlace: ${esc(fmtStamp(r.firstOpenedAt))}. Si no fuiste tú, avisa a quien organiza.</p>
-  </div>
-  <div id="after" ${seen?'':'hidden'}>
+    <p class="hint" id="hint" ${seen?'hidden':''}>Toca el sello para abrir tu sobre</p>
+    <p class="soft when">${whenLine(d)}</p>
+    ${d.message?`<p style="margin:4px 0 0;max-width:40ch">${esc(d.message)}</p>`:''}
+  </div></section>
+  <div class="col" id="after" ${seen?'':'hidden'}>
     <h2>Lo que le gustaría a ${esc(rec.name)}</h2><div id="their"><p class="soft">Cargando…</p></div>
     <label class="check"><input type="checkbox" id="bought" ${me.bought?'checked':''}><span>Ya tengo su regalo</span></label>
     <h2>Tu lista de deseos</h2>
@@ -322,6 +357,7 @@ async function viewEnvelope(id,t){
     <div id="mine"></div>
     <div class="row" style="margin-top:10px"><input type="text" id="w-t" placeholder="Por ejemplo: bufanda gris" maxlength="140" aria-label="Deseo"><input type="url" id="w-u" placeholder="Enlace (opcional)" maxlength="400" aria-label="Enlace"></div>
     <p style="margin-top:10px"><button type="button" id="w-add">Añadir a mi lista</button></p>
+    ${earlier?`<p class="soft small" style="margin-top:26px">Tu sobre se abrió por primera vez el ${esc(fmtStamp(r.firstOpenedAt))}. Si no fuiste tú, avisa a quien organiza.</p>`:''}
   </div>`;
   let wishes=me.wishes||[];
   const lookup=await lookupOf(t);
@@ -332,7 +368,7 @@ async function viewEnvelope(id,t){
   const saveW=async()=>{try{wishes=(await api('saveWishes',{draw:id,lookup,wishes})).wishes;toast('Lista guardada')}catch(e){toast('No se pudo guardar: '+e.message)}};
   const loadTheirs=async()=>{try{const w=(await api('wishes',{draw:id,pid:rec.pid})).wishes;$('#their').innerHTML=w.length?w.map(x=>wishHtml(x)).join(''):`<div class="empty">${esc(rec.name)} aún no ha apuntado deseos. Vuelve a mirar en unos días.</div>`}catch(e){$('#their').innerHTML=`<div class="msg err">${esc(e.message)}</div>`}};
   drawMine();
-  const reveal=()=>{$('#env').classList.add('open');store.set('amigo-seen-'+id,true);$('#after').hidden=false;loadTheirs();setTimeout(()=>$('#who').focus(),900)};
+  const reveal=()=>{$('#env').classList.add('open');$('#nightst').classList.remove('full');$('#hint').hidden=true;store.set('amigo-seen-'+id,true);$('#after').hidden=false;loadTheirs();setTimeout(()=>$('#who').focus(),900)};
   $('#seal').onclick=reveal;
   if(seen)loadTheirs();
   $('#w-add').onclick=async()=>{const tt=$('#w-t').value.trim(),u=$('#w-u').value.trim();if(!tt){$('#w-t').focus();return}if(wishes.length>=8){toast('Máximo 8 deseos');return}wishes.push({t:tt,u:safeUrl(u)});$('#w-t').value='';$('#w-u').value='';drawMine();await saveW()};
